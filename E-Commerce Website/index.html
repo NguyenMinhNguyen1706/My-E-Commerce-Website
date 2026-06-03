@@ -1,0 +1,400 @@
+<!-- ════════════════════════════════════════════════════════════════════════════
+     INDEX.HTML — TRANG CHỦ SHOPVN
+     Trang chủ của website bán hàng điện tử ShopVN.
+     Hiển thị: banner quảng cáo, danh mục sản phẩm, sản phẩm nổi bật, khuyến mãi, hàng mới
+════════════════════════════════════════════════════════════════════════════ -->
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- Metadata: Thiết lập ngôn ngữ, viewport (responsive), tiêu đề, mô tả SEO -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopVN — Mua sắm thông minh</title>
+  <meta name="description" content="Mua sắm điện tử chính hãng, giá tốt, giao nhanh tận nhà." />
+
+  <!-- Preload Google Fonts để tối ưu tốc độ tải -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Import CSS: biến màu sắc, component, styling trang home -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/home.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     NAVBAR — Menu fixed ở trên cùng
+     Chứa: logo, menu điều hướng, tìm kiếm, giỏ hàng, nút đăng nhập/đăng ký
+════════════════════════════════════════════════════════════ -->
+<header class="navbar" role="banner">
+  <div class="container">
+    <nav class="navbar__inner" aria-label="Điều hướng chính">
+
+      <!-- Logo ShopVN -->
+      <a href="index.html" class="navbar__logo" aria-label="ShopVN - Trang chủ">
+        Shop<span>VN</span>
+      </a>
+
+      <!-- Menu điều hướng chính -->
+      <ul class="navbar__nav" role="list">
+        <li><a href="index.html"    class="navbar__link active">Trang chủ</a></li>
+        <li><a href="products.html" class="navbar__link">Sản phẩm</a></li>
+        <li><a href="products.html?category=Laptop"      class="navbar__link">Laptop</a></li>
+        <li><a href="products.html?category=Điện thoại"  class="navbar__link">Điện thoại</a></li>
+        <li><a href="products.html?category=Phụ kiện"    class="navbar__link">Phụ kiện</a></li>
+      </ul>
+
+      <!-- Thanh tìm kiếm: user nhập từ khóa → redirect đến products.html?q=... -->
+      <div class="navbar__search" role="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" aria-hidden="true"
+             style="color:var(--c-muted);flex-shrink:0">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="search" placeholder="Tìm sản phẩm..." aria-label="Tìm kiếm sản phẩm"
+               onkeydown="if(event.key==='Enter') window.location.href='products.html?q='+this.value" />
+      </div>
+
+      <!-- Hành động: giỏ hàng + nút đăng nhập/đăng ký (được cập nhật bởi auth.js) -->
+      <div class="navbar__actions">
+        <!-- Nút giỏ hàng: hiển thị số lượng sản phẩm trong giỏ -->
+        <a href="cart.html" class="navbar__cart-btn" aria-label="Giỏ hàng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="navbar__cart-count" aria-live="polite">0</span>
+        </a>
+
+        <!-- Nút đăng nhập/đăng ký (mặc định) → được thay thế bằng tên user nếu đã đăng nhập -->
+        <div id="navbar-actions" style="display:flex;align-items:center;gap:8px">
+          <a href="login.html"    class="btn btn-ghost btn-sm">Đăng nhập</a>
+          <a href="register.html" class="btn btn-primary btn-sm">Đăng ký</a>
+        </div>
+      </div>
+
+    </nav>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO — Banner chính quảng cáo lớn
+     Trái: Tiêu đề, mô tả, nút hành động, thống kê
+     Phải: Mini showcase danh mục (được điền bởi home.js)
+════════════════════════════════════════════════════════════ -->
+<section class="hero" aria-label="Banner chính">
+  <div class="container">
+    <div class="hero__grid">
+
+      <!-- Phần trái: Nội dung chính -->
+      <div>
+        <!-- Label Flash Sale -->
+        <div class="hero__label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          Flash Sale — Giảm đến 30%
+        </div>
+
+        <!-- Tiêu đề chính -->
+        <h1 class="hero__title">
+          Công nghệ đỉnh cao,<br>
+          giá <em>cực tốt</em> mỗi ngày
+        </h1>
+
+        <!-- Mô tả trang chủ -->
+        <p class="hero__desc">
+          Hàng ngàn sản phẩm điện tử chính hãng — laptop, điện thoại,
+          phụ kiện — giao hàng nhanh toàn quốc, bảo hành tận tâm.
+        </p>
+
+        <!-- Nút hành động: Mua ngay + Xem khuyến mãi -->
+        <div class="hero__actions">
+          <a href="products.html" class="btn btn-primary btn-lg">
+            Mua ngay
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="products.html?sort=sale" class="btn btn-outline btn-lg"
+             style="color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.3)">
+            Xem khuyến mãi
+          </a>
+        </div>
+
+        <!-- Thống kê ShopVN: số lượng sản phẩm, khách hàng, đánh giá -->
+        <div class="hero__stats">
+          <div>
+            <div class="hero__stat-num">1.200+</div>
+            <div class="hero__stat-label">Sản phẩm</div>
+          </div>
+          <div>
+            <div class="hero__stat-num">50k+</div>
+            <div class="hero__stat-label">Khách hàng</div>
+          </div>
+          <div>
+            <div class="hero__stat-num">4.9★</div>
+            <div class="hero__stat-label">Đánh giá</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phần phải: Showcase sản phẩm (card float) -->
+      <div class="hero__visual">
+        <div class="hero__card-float">
+          <p style="font-size:.78rem;font-weight:600;letter-spacing:.08em;
+                    text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:12px">
+            Danh mục nổi bật
+          </p>
+          <!-- Các mini card được render bởi home.js từ MOCK.products -->
+          <div class="hero__product-showcase" id="hero-showcase"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     TRUST STRIP — Cam kết dịch vụ
+     Hiển thị 4 điểm mạnh chính của ShopVN
+════════════════════════════════════════════════════════════ -->
+<section class="trust-strip" aria-label="Cam kết dịch vụ">
+  <div class="container">
+    <div class="trust-strip__grid">
+      <!-- Item 1: Giao hàng nhanh -->
+      <div class="trust-item">
+        <div class="trust-item__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8">
+            <rect x="1" y="3" width="15" height="13" rx="2"/>
+            <path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/>
+            <circle cx="18.5" cy="18.5" r="2.5"/>
+          </svg>
+        </div>
+        <div class="trust-item__title">Giao hàng nhanh</div>
+        <div class="trust-item__desc">Toàn quốc trong 2–4 ngày</div>
+      </div>
+      <!-- Item 2: Hàng chính hãng -->
+      <div class="trust-item">
+        <div class="trust-item__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="trust-item__title">Hàng chính hãng</div>
+        <div class="trust-item__desc">Bảo hành 12–24 tháng</div>
+      </div>
+      <!-- Item 3: Đổi trả dễ dàng -->
+      <div class="trust-item">
+        <div class="trust-item__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <div class="trust-item__title">Đổi trả 30 ngày</div>
+        <div class="trust-item__desc">Miễn phí đổi trả lỗi SP</div>
+      </div>
+      <!-- Item 4: Hỗ trợ 24/7 -->
+      <div class="trust-item">
+        <div class="trust-item__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07
+                     A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42
+                     20-20 0 0 1 4.22 1.56a2 2 0 0 1 2.52.56l1.4 1.72
+                     a15.61 15.61 0 0 0 2.34 5.94l1.3.9a15.79 15.79 0 0 0
+                     5.94 2.34l1.72 1.4a2 2 0 0 1 .56 2.5z"/>
+          </svg>
+        </div>
+        <div class="trust-item__title">Hỗ trợ 24/7</div>
+        <div class="trust-item__desc">Tư vấn nhiệt tình, tận tâm</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     CATEGORIES — Danh mục sản phẩm
+     Lưới 5 danh mục (Laptop, Điện thoại, Phụ kiện, v.v)
+     Được điền bởi home.js từ MOCK.categories
+════════════════════════════════════════════════════════════ -->
+<section class="categories" aria-label="Danh mục sản phẩm">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__left">
+        <p class="section-label">Khám phá</p>
+        <h2 class="section-title">Danh mục sản phẩm</h2>
+      </div>
+      <a href="products.html" class="btn btn-outline btn-sm">
+        Xem tất cả
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    <!-- Lưới danh mục sẽ được render bởi home.js -->
+    <div class="categories__grid" id="categories-grid" aria-label="Danh sách danh mục"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     FEATURED PRODUCTS — Sản phẩm nổi bật / Bán chạy nhất
+     Hiển thị lưới 4 sản phẩm
+     Trước tiên hiển thị skeleton loader, sau đó render từ MOCK.products
+════════════════════════════════════════════════════════════ -->
+<section class="featured" aria-label="Sản phẩm nổi bật">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__left">
+        <p class="section-label">Bán chạy nhất</p>
+        <h2 class="section-title">Sản phẩm nổi bật</h2>
+      </div>
+      <a href="products.html?sort=popular" class="btn btn-outline btn-sm">
+        Xem tất cả
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    <!-- Lưới sản phẩm sẽ được render bởi home.js (skeleton → real data) -->
+    <div class="featured__grid" id="featured-grid" role="list" aria-label="Sản phẩm nổi bật"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     PROMO BANNER — Khuyến mãi dành cho người dùng mới
+     Kêu gọi user đăng ký để nhận voucher 30% cho lần mua đầu
+════════════════════════════════════════════════════════════ -->
+<section class="container" aria-label="Khuyến mãi đặc biệt">
+  <div class="promo-banner">
+    <div>
+      <p class="promo-banner__label">⚡ Flash Sale — Hôm nay thôi</p>
+      <h2 class="promo-banner__title">
+        Giảm đến <span style="color:var(--c-accent)">30%</span><br>
+        cho đơn hàng đầu tiên
+      </h2>
+      <p class="promo-banner__desc">
+        Đăng ký tài khoản mới và nhận ngay voucher giảm giá cho lần mua đầu tiên.
+      </p>
+    </div>
+    <div class="promo-banner__action">
+      <a href="register.html" class="btn btn-accent btn-lg">
+        Đăng ký ngay
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     NEW ARRIVALS — Hàng mới về
+     Lưới 4 sản phẩm mới nhất được render bởi home.js
+════════════════════════════════════════════════════════════ -->
+<section class="new-arrivals" aria-label="Hàng mới về">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__left">
+        <p class="section-label">Mới nhất</p>
+        <h2 class="section-title">Hàng mới về</h2>
+      </div>
+      <a href="products.html?sort=newest" class="btn btn-outline btn-sm">
+        Xem tất cả
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+    <!-- Lưới sản phẩm mới sẽ được render bởi home.js -->
+    <div class="new-arrivals__grid" id="new-arrivals-grid" role="list" aria-label="Sản phẩm mới"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER — Chân trang
+     Thông tin công ty, liên kết, chính sách, liên hệ
+════════════════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__grid">
+      <!-- Cột 1: Thông tin thương hiệu ShopVN -->
+      <div>
+        <div class="footer__brand-name">Shop<span>VN</span></div>
+        <p class="footer__desc">
+          Nền tảng thương mại điện tử uy tín — chuyên cung cấp thiết bị
+          điện tử, phụ kiện công nghệ chính hãng toàn quốc.
+        </p>
+      </div>
+      <!-- Cột 2: Liên kết mua sắm -->
+      <div>
+        <h3 class="footer__heading">Mua sắm</h3>
+        <ul class="footer__links">
+          <li><a href="products.html" class="footer__link">Tất cả sản phẩm</a></li>
+          <li><a href="products.html?sort=sale"    class="footer__link">Khuyến mãi</a></li>
+          <li><a href="products.html?sort=newest"  class="footer__link">Hàng mới về</a></li>
+          <li><a href="products.html?sort=popular" class="footer__link">Bán chạy nhất</a></li>
+        </ul>
+      </div>
+      <!-- Cột 3: Tài khoản & đơn hàng -->
+      <div>
+        <h3 class="footer__heading">Tài khoản</h3>
+        <ul class="footer__links">
+          <li><a href="login.html"    class="footer__link">Đăng nhập</a></li>
+          <li><a href="register.html" class="footer__link">Đăng ký</a></li>
+          <li><a href="orders.html"   class="footer__link">Đơn hàng</a></li>
+          <li><a href="cart.html"     class="footer__link">Giỏ hàng</a></li>
+        </ul>
+      </div>
+      <!-- Cột 4: Hỗ trợ & chính sách -->
+      <div>
+        <h3 class="footer__heading">Hỗ trợ</h3>
+        <ul class="footer__links">
+          <li><a href="#" class="footer__link">Chính sách bảo hành</a></li>
+          <li><a href="#" class="footer__link">Đổi trả hàng</a></li>
+          <li><a href="#" class="footer__link">Chính sách vận chuyển</a></li>
+          <li><a href="#" class="footer__link">Liên hệ: 1800 9999</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Dòng copyright ở dưới cùng -->
+    <div class="footer__bottom">
+      <span>© 2024 ShopVN. Bảo lưu mọi quyền.</span>
+      <span>Made with ♥ in Đà Nẵng, Việt Nam</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     SCRIPTS — Import JavaScript cần thiết
+     Thứ tự: api.js (cơ bản) → utils.js (tiện ích) → auth.js (xác thực) → home.js (logic trang)
+════════════════════════════════════════════════════════════ -->
+<script src="js/api.js"></script>      <!-- API calls, mock data -->
+<script src="js/utils.js"></script>    <!-- Format, toast, cart utilities -->
+<script src="js/auth.js"></script>     <!-- Authentication state, navbar update -->
+<script src="js/pages/home.js"></script> <!-- Render categories, featured, new arrivals -->
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+/**
+ * ════════════════════════════════════════════════════════════
+ * VARIABLES.CSS — Biến thiết kế (Design System)
+ * ════════════════════════════════════════════════════════════
+ * Định nghĩa: màu sắc, font chữ, khoảng cách, bóng đổi, animation
+ * Sử dụng CSS variables để dễ quản lý brand consistency
+ */
+
+/* CSS Variables cho toàn bộ website */
+:root {
+  /* ── BRAND COLORS ──── */
+  --c-navy:       #0D1B2A;      /* Xanh đậm (chủ đạo) */
+  --c-navy-soft:  #1A2E42;      /* Xanh đậm nhạt (text phụ) */
+  --c-blue:       #1565C0;      /* Xanh sáng (buttons, links) */
+  --c-blue-mid:   #1976D2;      /* Xanh sáng đậm */
+  --c-blue-light: #E3F0FF;      /* Xanh sáng nhạt (background hover) */
+  --c-accent:     #FF6B35;      /* Cam (highlight, CTA) */
+  --c-accent-dim: #FFF0EB;      /* Cam nhạt (background) */
+
+  /* ── NEUTRAL COLORS ──── */
+  --c-white:   #FFFFFF;        /* Trắng */
+  --c-off:     #F7F8FA;        /* Xám rất nhạt (background) */
+  --c-surface: #EEF1F5;        /* Xám nhạt (card, hover) */
+  --c-border:  #DDE2EA;        /* Xám (border, separator) */
+  --c-muted:   #8492A6;        /* Xám trung bình (text phụ) */
+  --c-text:    #1A2332;        /* Đen nhạt (text chính) */
+
+  /* ── TYPOGRAPHY ──── */
+  --f-display: 'Syne', sans-serif;   /* Font tiêu đề (bold, modern) */
+  --f-body:    'DM Sans', sans-serif; /* Font body (normal, clean) */
+
+  /* ── SPACING (Margin/Padding) ──── */
+  --sp-xs: 4px;   /* Tiny */
+  --sp-sm: 8px;   /* Small */
+  --sp-md: 16px;  /* Medium */
+  --sp-lg: 24px;  /* Large */
+  --sp-xl: 40px;  /* Extra Large */
+  --sp-2xl: 64px; /* 2x Extra Large */
+
+  /* ── BORDER RADIUS ──── */
+  --r-sm: 6px;    /* Small (buttons) */
+  --r-md: 10px;   /* Medium (cards) */
+  --r-lg: 16px;   /* Large (cards) */
+  --r-xl: 24px;   /* Extra Large (sections) */
+
+  /* ── SHADOWS (Depth) ──── */
+  --shadow-sm: 0 1px 3px rgba(13,27,42,.06), 0 1px 2px rgba(13,27,42,.04);
+  --shadow-md: 0 4px 16px rgba(13,27,42,.08), 0 2px 6px rgba(13,27,42,.05);
+  --shadow-lg: 0 12px 40px rgba(13,27,42,.12), 0 4px 12px rgba(13,27,42,.06);
+
+  /* ── ANIMATION ──── */
+  --ease: cubic-bezier(.25,.46,.45,.94); /* Easing function (smooth) */
+  --dur: 220ms;                          /* Duration (transitions) */
+
+  /* ── LAYOUT ──── */
+  --max-w: 1200px;  /* Container max width */
+  --nav-h: 64px;   /* Navbar height */
+}
+
+/* ── BASE STYLES ──── */
+
+/* HTML: smooth scroll + 16px default font */
+html { font-size: 16px; scroll-behavior: smooth; }
+
+/* Body: default font, text color, background */
+body {
+  font-family: var(--f-body);
+  color: var(--c-text);
+  background: var(--c-white);
+  line-height: 1.6;  /* Tăng chiều cao dòng để dễ đọc */
+  -webkit-font-smoothing: antialiased;  /* Smooth rendering */
+}
+
+/* Links: không underline, inherit color */
+a { text-decoration: none; color: inherit; }
+
+/* List: bỏ bullet */
+ul { list-style: none; }
+
+/* Images: responsive */
+img { display: block; max-width: 100%; }
+
+/* Buttons: reset mặc định */
+button { font-family: var(--f-body); cursor: pointer; border: none; background: none; }
+
+/* ── CONTAINER (max-width layout) ──── */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--sp-xl);  /* 40px left/right padding */
+}
+
+/* Container responsive: giảm padding trên mobile */
+@media (max-width: 768px) {
+  .container { padding: 0 var(--sp-md); }  /* 16px */
+}
